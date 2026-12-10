@@ -29,3 +29,14 @@ export function getCategoryBadgeClass(category: string): string {
       return 'bg-stone-100 text-stone-700 border-stone-200';
   }
 }
+
+const CATEGORY_BANNERS: Record<string, string> = {
+  concert: '/assets/cat-concert.jpg',
+  conference: '/assets/cat-conference.jpg',
+  sports: '/assets/cat-sports.jpg',
+  theatre: '/assets/cat-theatre.jpg',
+};
+
+export function getCategoryBannerSrc(category: string): string {
+  return CATEGORY_BANNERS[category.toLowerCase()] ?? '/assets/cat-conference.jpg';
+}

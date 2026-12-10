@@ -237,11 +237,16 @@ export default function App() {
             {loadingEvents ? (
               <EventGridSkeleton />
             ) : events.length === 0 ? (
-              <div className="rounded-xl bg-white border border-stone-200 p-12 text-center animate-fade-in">
+              <div className="rounded-xl bg-white border border-stone-200 p-12 text-center space-y-3 animate-fade-in">
+                <img
+                  src="/assets/empty-bookings.jpg"
+                  alt="No matching events illustration"
+                  className="w-24 h-24 mx-auto object-contain"
+                />
                 <h3 className="text-base font-semibold text-stone-900">
                   No matching events found
                 </h3>
-                <p className="text-sm text-stone-500 mt-1">
+                <p className="text-sm text-stone-500">
                   Try clearing or adjusting your search filters.
                 </p>
               </div>

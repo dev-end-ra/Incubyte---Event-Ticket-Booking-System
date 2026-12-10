@@ -4,21 +4,24 @@ export function EventGridSkeleton() {
       {Array.from({ length: 6 }).map((_, idx) => (
         <div
           key={idx}
-          className="rounded-xl bg-white border border-stone-200 p-5 space-y-4"
+          className="rounded-xl bg-white border border-stone-200 overflow-hidden"
         >
-          <div className="flex items-center justify-between">
-            <div className="h-5 w-16 rounded-md bg-stone-200" />
-            <div className="h-4 w-24 rounded bg-stone-100" />
-          </div>
-          <div className="h-5 w-3/4 rounded bg-stone-200" />
-          <div className="space-y-2 pt-1">
-            <div className="h-4 w-2/3 rounded bg-stone-100" />
-            <div className="h-4 w-1/2 rounded bg-stone-100" />
-            <div className="h-4 w-1/3 rounded bg-stone-100" />
-          </div>
-          <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
-            <div className="h-6 w-16 rounded bg-stone-200" />
-            <div className="h-9 w-28 rounded-lg bg-stone-200" />
+          <div className="h-36 w-full bg-stone-100 border-b border-stone-200" />
+          <div className="p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div className="h-5 w-16 rounded-md bg-stone-200" />
+              <div className="h-4 w-24 rounded bg-stone-100" />
+            </div>
+            <div className="h-5 w-3/4 rounded bg-stone-200" />
+            <div className="space-y-2 pt-1">
+              <div className="h-4 w-2/3 rounded bg-stone-100" />
+              <div className="h-4 w-1/2 rounded bg-stone-100" />
+              <div className="h-4 w-1/3 rounded bg-stone-100" />
+            </div>
+            <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
+              <div className="h-6 w-16 rounded bg-stone-200" />
+              <div className="h-9 w-28 rounded-lg bg-stone-200" />
+            </div>
           </div>
         </div>
       ))}

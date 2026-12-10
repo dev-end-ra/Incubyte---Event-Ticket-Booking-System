@@ -173,6 +173,18 @@ describe('Auth API (/api/auth)', () => {
         .set('Authorization', 'Bearer invalid.jwt.token')
         .expect(401);
     });
+
+    it('returns 400 for malformed JSON request bodies', async () => {
+      const app = createApp(ctx.db);
+
+      const res = await request(app)
+        .post('/api/auth/register')
+        .set('Content-Type', 'application/json')
+        .send('{"name": "Broken"');
+
+      expect(res.status).toBe(400);
+      expect(res.body.error).toMatch(/invalid json/i);
+    });
   });
 });
 

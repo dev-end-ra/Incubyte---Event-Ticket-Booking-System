@@ -109,7 +109,7 @@ The React SPA runs on `http://localhost:5173` and proxies `/api/*` requests to `
 
 ## Test Report
 
-- **Backend**: `cd backend && npm run test:coverage` — **3/3 test suites passed, 23/23 tests passed** (`93.44%` statement coverage, `96.25%` function coverage).
+- **Backend**: `cd backend && npm run test:coverage` — **3/3 test suites passed, 24/24 tests passed** (`93.44%` statement coverage, `96.25%` function coverage).
 - **Frontend**: `cd frontend && npm test` — **1/1 test file passed, 3/3 tests passed**, plus clean `tsc && vite build`.
 
 See [TEST_REPORT.md](TEST_REPORT.md) for the complete test breakdown and coverage table.

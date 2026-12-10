@@ -4,7 +4,7 @@
 
 | Suite | Framework | Test Files / Suites | Tests Passed | Coverage / Build |
 | --- | --- | --- | --- | --- |
-| Backend API | Jest + Supertest | 3 passed / 3 total | 23 passed / 23 total | 93.44% Stmts, 96.25% Funcs, 93.42% Lines |
+| Backend API | Jest + Supertest | 3 passed / 3 total | 24 passed / 24 total | 93.44% Stmts, 96.25% Funcs, 93.42% Lines |
 | Frontend SPA | Vitest + React Testing Library | 1 passed / 1 total | 3 passed / 3 total | TypeScript + Vite build passed |
 
 ---
@@ -25,6 +25,7 @@ PASS tests/auth.test.ts
       √ rejects missing credentials with 400 (12 ms)
     JWT Middleware Enforcement
       √ rejects missing, malformed, or tampered Bearer tokens with 401 (20 ms)
+      √ returns 400 for malformed JSON request bodies (30 ms)
 
 PASS tests/events.test.ts (5.201 s)
   Events API (/api/events)
@@ -90,7 +91,7 @@ All files               |   93.44 |    83.26 |   96.25 |   93.42 |
   validators.ts         |   96.66 |    93.33 |     100 |   96.66 | 44
 ------------------------|---------|----------|---------|---------|-------------------------
 Test Suites: 3 passed, 3 total
-Tests:       23 passed, 23 total
+Tests:       24 passed, 24 total
 Snapshots:   0 total
 Time:        6.653 s, estimated 7 s
 Ran all test suites.

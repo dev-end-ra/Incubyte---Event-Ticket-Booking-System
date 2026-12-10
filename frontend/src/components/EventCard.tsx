@@ -5,13 +5,15 @@ import {
   formatDateTime,
   getCategoryBadgeClass,
 } from '../utils/formatters';
+import { primaryBtnClass } from './ui/styles';
 
 interface EventCardProps {
   event: EventItem;
+  index?: number;
   onBookClick: (event: EventItem) => void;
 }
 
-export function EventCard({ event, onBookClick }: EventCardProps) {
+export function EventCard({ event, index = 0, onBookClick }: EventCardProps) {
   const hasStarted = new Date(event.dateTime).getTime() <= Date.now();
   const isSoldOut = event.seatsAvailable <= 0;
   const isDisabled = hasStarted || isSoldOut;
@@ -24,7 +26,10 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
   }
 
   return (
-    <article className="flex flex-col justify-between rounded-xl bg-white border border-stone-200 hover:border-stone-300 p-5 transition shadow-xs">
+    <article
+      style={{ animationDelay: `${Math.min(index * 40, 240)}ms` }}
+      className="animate-fade-up flex flex-col justify-between rounded-xl bg-white border border-stone-200 hover:border-stone-300 hover:-translate-y-0.5 hover:shadow-md p-5 transition-all duration-200 shadow-xs"
+    >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
           <span
@@ -83,7 +88,7 @@ export function EventCard({ event, onBookClick }: EventCardProps) {
           type="button"
           disabled={isDisabled}
           onClick={() => onBookClick(event)}
-          className="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 disabled:bg-stone-100 disabled:text-stone-400 disabled:cursor-not-allowed text-sm font-medium text-white transition cursor-pointer"
+          className={primaryBtnClass}
         >
           {buttonLabel}
         </button>

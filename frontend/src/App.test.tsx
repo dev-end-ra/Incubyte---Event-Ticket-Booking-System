@@ -202,5 +202,12 @@ describe('StagePass Frontend SPA', () => {
     expect(screen.getByRole('button', { name: /seats/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /edit/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /delete/i })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /add new event/i }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
   });
 });

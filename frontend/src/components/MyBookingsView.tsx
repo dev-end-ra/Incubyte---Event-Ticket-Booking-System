@@ -5,6 +5,7 @@ import {
   formatDateTime,
   getCategoryBadgeClass,
 } from '../utils/formatters';
+import { BookingsSkeleton } from './ui/Skeletons';
 
 interface MyBookingsViewProps {
   bookings: BookingItem[];
@@ -18,16 +19,12 @@ export function MyBookingsView({
   onCancelBooking,
 }: MyBookingsViewProps) {
   if (loading) {
-    return (
-      <div className="rounded-xl bg-white border border-stone-200 p-10 text-center text-sm text-stone-500">
-        Loading your bookings...
-      </div>
-    );
+    return <BookingsSkeleton />;
   }
 
   if (bookings.length === 0) {
     return (
-      <div className="rounded-xl bg-white border border-stone-200 p-12 text-center space-y-2">
+      <div className="rounded-xl bg-white border border-stone-200 p-12 text-center space-y-2 animate-fade-in">
         <Ticket className="w-8 h-8 text-stone-400 mx-auto" />
         <h3 className="text-base font-semibold text-stone-900">No bookings yet</h3>
         <p className="text-sm text-stone-500">
@@ -39,7 +36,7 @@ export function MyBookingsView({
 
   return (
     <div className="space-y-3">
-      {bookings.map((booking) => {
+      {bookings.map((booking, index) => {
         const hasEventStarted =
           new Date(booking.event.dateTime).getTime() <= Date.now();
         const canCancel = booking.status === 'confirmed' && !hasEventStarted;
@@ -47,7 +44,8 @@ export function MyBookingsView({
         return (
           <div
             key={booking.id}
-            className="rounded-xl bg-white border border-stone-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            style={{ animationDelay: `${Math.min(index * 40, 200)}ms` }}
+            className="animate-fade-up rounded-xl bg-white border border-stone-200 hover:border-stone-300 transition-colors duration-150 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
           >
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -106,7 +104,7 @@ export function MyBookingsView({
                 <button
                   type="button"
                   onClick={() => onCancelBooking(booking.id)}
-                  className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-red-50 border border-stone-300 hover:border-red-300 text-sm font-medium text-red-700 transition cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-red-50 active:scale-[0.98] border border-stone-300 hover:border-red-300 text-sm font-medium text-red-700 transition-all duration-150 cursor-pointer"
                 >
                   Cancel
                 </button>

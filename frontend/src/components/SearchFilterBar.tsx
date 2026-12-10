@@ -1,4 +1,5 @@
 import type { EventSearchFilters } from '../types/api';
+import { inputClass, primaryBtnClass, secondaryBtnClass } from './ui/styles';
 
 interface SearchFilterBarProps {
   filters: EventSearchFilters;
@@ -23,9 +24,6 @@ export function SearchFilterBar({
     e.preventDefault();
     onSearch();
   }
-
-  const inputClass =
-    'w-full px-3 py-2 rounded-lg bg-white border border-stone-300 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900';
 
   return (
     <form
@@ -164,17 +162,10 @@ export function SearchFilterBar({
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onReset}
-            className="px-4 py-2 rounded-lg bg-white hover:bg-stone-50 border border-stone-300 text-sm font-medium text-stone-700 transition cursor-pointer"
-          >
+          <button type="button" onClick={onReset} className={secondaryBtnClass}>
             Reset
           </button>
-          <button
-            type="submit"
-            className="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-sm font-medium text-white transition cursor-pointer"
-          >
+          <button type="submit" className={primaryBtnClass}>
             Filter Events
           </button>
         </div>

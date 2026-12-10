@@ -12,7 +12,7 @@ interface NavbarProps {
 
 export function Navbar({ user, activeTab, onSelectTab, onLogout }: NavbarProps) {
   function tabClass(tab: ActiveTab) {
-    return `px-3.5 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer ${
+    return `px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer ${
       activeTab === tab
         ? 'bg-stone-900 text-white'
         : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
@@ -68,7 +68,7 @@ export function Navbar({ user, activeTab, onSelectTab, onLogout }: NavbarProps) 
           <button
             type="button"
             onClick={onLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-stone-50 border border-stone-300 text-xs font-medium text-stone-700 transition cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-stone-50 active:scale-[0.98] border border-stone-300 text-xs font-medium text-stone-700 transition-all duration-150 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Sign Out</span>

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { api } from './api/client';
 import { AdminConsoleView } from './components/AdminConsoleView';
 import { AuthScreen } from './components/AuthScreen';
@@ -8,6 +7,8 @@ import { EventCard } from './components/EventCard';
 import { MyBookingsView } from './components/MyBookingsView';
 import { type ActiveTab, Navbar } from './components/Navbar';
 import { SearchFilterBar } from './components/SearchFilterBar';
+import { EventGridSkeleton } from './components/ui/Skeletons';
+import { Toast } from './components/ui/Toast';
 import type {
   AuthResponse,
   BookingItem,
@@ -207,29 +208,11 @@ export default function App() {
         onLogout={handleLogout}
       />
 
-      {toast && (
-        <div className="fixed bottom-5 right-5 z-50">
-          <div
-            role="status"
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border shadow-md text-sm font-medium bg-white ${
-              toast.type === 'success'
-                ? 'border-emerald-300 text-emerald-800'
-                : 'border-red-300 text-red-700'
-            }`}
-          >
-            {toast.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            ) : (
-              <AlertCircle className="w-4 h-4 text-red-600" />
-            )}
-            <span>{toast.message}</span>
-          </div>
-        </div>
-      )}
+      {toast && <Toast type={toast.type} message={toast.message} />}
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {activeTab === 'events' && (
-          <>
+          <div key="events" className="space-y-6 animate-fade-in">
             <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
                 <h1 className="text-2xl font-bold tracking-tight text-stone-900">
@@ -252,11 +235,9 @@ export default function App() {
             />
 
             {loadingEvents ? (
-              <div className="rounded-xl bg-white border border-stone-200 p-12 text-center text-sm text-stone-500">
-                Loading upcoming events...
-              </div>
+              <EventGridSkeleton />
             ) : events.length === 0 ? (
-              <div className="rounded-xl bg-white border border-stone-200 p-12 text-center">
+              <div className="rounded-xl bg-white border border-stone-200 p-12 text-center animate-fade-in">
                 <h3 className="text-base font-semibold text-stone-900">
                   No matching events found
                 </h3>
@@ -266,20 +247,21 @@ export default function App() {
               </div>
             ) : (
               <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {events.map((ev) => (
+                {events.map((ev, index) => (
                   <EventCard
                     key={ev.id}
                     event={ev}
+                    index={index}
                     onBookClick={setSelectedEvent}
                   />
                 ))}
               </section>
             )}
-          </>
+          </div>
         )}
 
         {activeTab === 'bookings' && (
-          <>
+          <div key="bookings" className="space-y-6 animate-fade-in">
             <section>
               <h1 className="text-2xl font-bold tracking-tight text-stone-900">
                 My Bookings
@@ -294,11 +276,11 @@ export default function App() {
               loading={loadingBookings}
               onCancelBooking={handleCancelBooking}
             />
-          </>
+          </div>
         )}
 
         {activeTab === 'admin' && user.role === 'admin' && (
-          <>
+          <div key="admin" className="space-y-6 animate-fade-in">
             <section>
               <h1 className="text-2xl font-bold tracking-tight text-stone-900">
                 Admin Console
@@ -315,7 +297,7 @@ export default function App() {
               onDeleteEvent={handleDeleteEvent}
               onAddSeats={handleAddSeats}
             />
-          </>
+          </div>
         )}
       </main>
 

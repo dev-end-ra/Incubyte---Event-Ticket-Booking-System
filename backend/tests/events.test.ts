@@ -141,6 +141,20 @@ describe('Events API (/api/events)', () => {
           seatsAvailable: 12.5,
         });
       expect(badSeats.status).toBe(400);
+
+      const badDate = await request(app)
+        .post('/api/events')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({
+          eventCode: 'BAD-3',
+          name: 'Bad Date',
+          venue: 'Hall A',
+          category: 'theatre',
+          dateTime: 'not-a-date',
+          ticketPrice: 20,
+          seatsAvailable: 10,
+        });
+      expect(badDate.status).toBe(400);
     });
   });
 
@@ -377,6 +391,12 @@ describe('Events API (/api/events)', () => {
       await request(app)
         .delete(`/api/events/${created.body.id}`)
         .set('Authorization', `Bearer ${adminToken}`)
+        .expect(404);
+
+      await request(app)
+        .put('/api/events/non-existent-id')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ name: 'Missing' })
         .expect(404);
     });
   });

@@ -156,5 +156,23 @@ describe('Auth API (/api/auth)', () => {
       expect(res.status).toBe(400);
     });
   });
+
+  describe('JWT Middleware Enforcement', () => {
+    it('rejects missing, malformed, or tampered Bearer tokens with 401', async () => {
+      const app = createApp(ctx.db);
+
+      await request(app).get('/api/events').expect(401);
+
+      await request(app)
+        .get('/api/events')
+        .set('Authorization', 'Bearer ')
+        .expect(401);
+
+      await request(app)
+        .get('/api/events')
+        .set('Authorization', 'Bearer invalid.jwt.token')
+        .expect(401);
+    });
+  });
 });
 

@@ -10,11 +10,9 @@ coverage/
 # Environment & local DB files
 .env
 .env.local
-*.sqlite
-*.sqlite3
+*.sqlite*
 *.db
-backend/data/*.sqlite
-backend/data/*.db
+backend/data/
 
 # Logs & OS files
 *.log

@@ -9,6 +9,7 @@ import {
 } from '../errors/AppError';
 import { IUserRepository } from '../repositories/user.repository';
 import { AuthPayload, PublicUser, User, UserRole } from '../types/models';
+import { requireNonEmptyString, requireValidEmail } from '../utils/validators';
 
 export interface RegisterInput {
   name: string;
@@ -25,8 +26,6 @@ export interface AuthResult {
   token: string;
   user: PublicUser;
 }
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Strips sensitive fields before sending a user object to clients.
@@ -46,17 +45,10 @@ export class AuthService {
     input: RegisterInput,
     role: UserRole = 'user'
   ): Promise<AuthResult> {
-    const name = typeof input.name === 'string' ? input.name.trim() : '';
-    const email =
-      typeof input.email === 'string' ? input.email.trim().toLowerCase() : '';
+    const name = requireNonEmptyString(input.name, 'Name');
+    const email = requireValidEmail(input.email);
     const password = typeof input.password === 'string' ? input.password : '';
 
-    if (!name) {
-      throw new BadRequestError('Name is required');
-    }
-    if (!EMAIL_PATTERN.test(email)) {
-      throw new BadRequestError('A valid email address is required');
-    }
     if (password.length < 6) {
       throw new BadRequestError('Password must be at least 6 characters long');
     }

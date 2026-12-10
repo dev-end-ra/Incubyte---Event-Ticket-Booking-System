@@ -10,10 +10,10 @@ export function Toast({ type, message }: ToastProps) {
     <div className="fixed bottom-5 right-5 z-50 animate-fade-up">
       <div
         role="status"
-        className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border shadow-md text-sm font-medium bg-white ${
+        className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-sm font-medium bg-white/85 backdrop-blur-xl ${
           type === 'success'
-            ? 'border-emerald-300 text-emerald-800'
-            : 'border-red-300 text-red-700'
+            ? 'border-emerald-200 text-emerald-800'
+            : 'border-red-200 text-red-700'
         }`}
       >
         {type === 'success' ? (

@@ -24,11 +24,11 @@ export function MyBookingsView({
 
   if (bookings.length === 0) {
     return (
-      <div className="rounded-xl bg-white border border-stone-200 p-12 text-center space-y-3 animate-fade-in">
+      <div className="glass-panel rounded-2xl p-12 text-center space-y-3 animate-fade-in">
         <img
           src="/assets/empty-bookings.jpg"
           alt="No bookings illustration"
-          className="w-24 h-24 mx-auto object-contain"
+          className="w-24 h-24 mx-auto object-contain rounded-xl"
         />
         <h3 className="text-base font-semibold text-stone-900">No bookings yet</h3>
         <p className="text-sm text-stone-500">
@@ -48,8 +48,8 @@ export function MyBookingsView({
         return (
           <div
             key={booking.id}
-            style={{ animationDelay: `${Math.min(index * 40, 200)}ms` }}
-            className="animate-fade-up rounded-xl bg-white border border-stone-200 hover:border-stone-300 transition-colors duration-150 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+            style={{ animationDelay: `${Math.min(index * 45, 220)}ms` }}
+            className="animate-fade-up rounded-2xl bg-white/85 backdrop-blur-md border border-stone-200/90 hover:border-stone-300 hover:shadow-md transition-all duration-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs"
           >
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
@@ -94,7 +94,7 @@ export function MyBookingsView({
               </p>
             </div>
 
-            <div className="flex items-center justify-between md:justify-end gap-5 pt-3 md:pt-0 border-t md:border-t-0 border-stone-100">
+            <div className="flex items-center justify-between md:justify-end gap-5 pt-3 md:pt-0 border-t md:border-t-0 border-stone-200/70">
               <div className="text-left md:text-right">
                 <div className="text-xs text-stone-500">
                   {booking.tickets} {booking.tickets === 1 ? 'ticket' : 'tickets'}
@@ -108,7 +108,7 @@ export function MyBookingsView({
                 <button
                   type="button"
                   onClick={() => onCancelBooking(booking.id)}
-                  className="px-3.5 py-1.5 rounded-lg bg-white hover:bg-red-50 active:scale-[0.98] border border-stone-300 hover:border-red-300 text-sm font-medium text-red-700 transition-all duration-150 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-white/90 hover:bg-red-50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] border border-stone-300 hover:border-red-300 text-sm font-medium text-red-700 transition-all duration-150 cursor-pointer"
                 >
                   Cancel
                 </button>

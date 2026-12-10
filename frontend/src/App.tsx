@@ -4,9 +4,12 @@ import { AdminConsoleView } from './components/AdminConsoleView';
 import { AuthScreen } from './components/AuthScreen';
 import { BookTicketsModal } from './components/BookTicketsModal';
 import { EventCard } from './components/EventCard';
+import { Footer } from './components/Footer';
+import { HeroBanner } from './components/HeroBanner';
 import { MyBookingsView } from './components/MyBookingsView';
 import { type ActiveTab, Navbar } from './components/Navbar';
 import { SearchFilterBar } from './components/SearchFilterBar';
+import { VenueShowcaseStrip } from './components/VenueShowcaseStrip';
 import { EventGridSkeleton } from './components/ui/Skeletons';
 import { Toast } from './components/ui/Toast';
 import type {
@@ -122,17 +125,23 @@ export default function App() {
     }
   }, [token, user?.role, loadUpcomingEvents, loadBookings, loadAdminEvents]);
 
-  async function handleSearch() {
+  async function runSearch(nextFilters: EventSearchFilters) {
     if (!token) return;
     setLoadingEvents(true);
     try {
-      const data = await api.searchEvents(token, filters);
+      const data = await api.searchEvents(token, nextFilters);
       setEvents(data.events);
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Search failed');
     } finally {
       setLoadingEvents(false);
     }
+  }
+
+  async function handleQuickCategorySelect(category: string) {
+    const nextFilters = { ...filters, category };
+    setFilters(nextFilters);
+    await runSearch(nextFilters);
   }
 
   async function handleResetFilters() {
@@ -199,8 +208,10 @@ export default function App() {
     return <AuthScreen onAuthenticated={handleAuthenticated} />;
   }
 
+  const totalSeatsOpen = events.reduce((sum, ev) => sum + ev.seatsAvailable, 0);
+
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
+    <div className="min-h-screen flex flex-col text-stone-900">
       <Navbar
         user={user}
         activeTab={activeTab}
@@ -210,38 +221,31 @@ export default function App() {
 
       {toast && <Toast type={toast.type} message={toast.message} />}
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {activeTab === 'events' && (
           <div key="events" className="space-y-6 animate-fade-in">
-            <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <h1 className="text-2xl font-bold tracking-tight text-stone-900">
-                  Upcoming Events
-                </h1>
-                <p className="text-stone-500 text-sm mt-1">
-                  Browse upcoming events and reserve your seats.
-                </p>
-              </div>
-              <span className="text-xs font-medium text-stone-500">
-                {events.length} {events.length === 1 ? 'event' : 'events'}
-              </span>
-            </section>
+            <HeroBanner
+              eventCount={events.length}
+              totalSeats={totalSeatsOpen}
+              selectedCategory={filters.category}
+              onSelectCategory={handleQuickCategorySelect}
+            />
 
             <SearchFilterBar
               filters={filters}
               onChange={setFilters}
-              onSearch={handleSearch}
+              onSearch={() => runSearch(filters)}
               onReset={handleResetFilters}
             />
 
             {loadingEvents ? (
               <EventGridSkeleton />
             ) : events.length === 0 ? (
-              <div className="rounded-xl bg-white border border-stone-200 p-12 text-center space-y-3 animate-fade-in">
+              <div className="glass-panel rounded-2xl p-12 text-center space-y-3 animate-fade-in">
                 <img
                   src="/assets/empty-bookings.jpg"
                   alt="No matching events illustration"
-                  className="w-24 h-24 mx-auto object-contain"
+                  className="w-24 h-24 mx-auto object-contain rounded-xl"
                 />
                 <h3 className="text-base font-semibold text-stone-900">
                   No matching events found
@@ -262,6 +266,8 @@ export default function App() {
                 ))}
               </section>
             )}
+
+            <VenueShowcaseStrip />
           </div>
         )}
 
@@ -305,6 +311,8 @@ export default function App() {
           </div>
         )}
       </main>
+
+      <Footer onSelectTab={setActiveTab} />
 
       {selectedEvent && (
         <BookTicketsModal

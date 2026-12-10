@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react';
 import type { EventSearchFilters } from '../types/api';
 import { inputClass, primaryBtnClass, secondaryBtnClass } from './ui/styles';
 
@@ -28,7 +29,7 @@ export function SearchFilterBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-stone-200 rounded-xl p-4 sm:p-5 space-y-4"
+      className="glass-panel rounded-2xl p-4 sm:p-5 space-y-4"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div>
@@ -166,7 +167,8 @@ export function SearchFilterBar({
             Reset
           </button>
           <button type="submit" className={primaryBtnClass}>
-            Filter Events
+            <Search className="w-3.5 h-3.5" />
+            <span>Filter Events</span>
           </button>
         </div>
       </div>

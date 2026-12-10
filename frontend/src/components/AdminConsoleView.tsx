@@ -40,7 +40,7 @@ export function AdminConsoleView({
 
   return (
     <div className="space-y-5 animate-fade-in">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-white border border-stone-200 p-5">
+      <div className="glass-panel flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl p-5">
         <div>
           <h2 className="text-base font-semibold text-stone-900">Manage Events</h2>
           <p className="text-sm text-stone-500">
@@ -58,9 +58,9 @@ export function AdminConsoleView({
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-stone-200/90 bg-white/85 backdrop-blur-md shadow-xs">
         <table className="w-full text-left text-sm">
-          <thead className="bg-stone-50 text-xs font-medium uppercase tracking-wider text-stone-500 border-b border-stone-200">
+          <thead className="bg-stone-50/90 text-xs font-medium uppercase tracking-wider text-stone-500 border-b border-stone-200/80">
             <tr>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">Event</th>
@@ -71,7 +71,7 @@ export function AdminConsoleView({
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-stone-200">
+          <tbody className="divide-y divide-stone-200/70">
             {events.map((ev) => (
               <tr key={ev.id} className="hover:bg-stone-50/80 transition-colors">
                 <td className="px-4 py-3.5 font-mono text-xs text-stone-600">
@@ -104,21 +104,21 @@ export function AdminConsoleView({
                     <button
                       type="button"
                       onClick={() => setSeatTarget(ev)}
-                      className="px-2.5 py-1 rounded-md bg-white hover:bg-stone-50 active:scale-[0.98] border border-stone-300 text-xs font-medium text-stone-700 transition-all cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-white/90 hover:bg-stone-50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] border border-stone-300 text-xs font-medium text-stone-700 transition-all cursor-pointer"
                     >
                       + Seats
                     </button>
                     <button
                       type="button"
                       onClick={() => setFormTarget(ev)}
-                      className="px-2.5 py-1 rounded-md bg-white hover:bg-stone-50 active:scale-[0.98] border border-stone-300 text-xs font-medium text-stone-700 transition-all cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-white/90 hover:bg-stone-50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] border border-stone-300 text-xs font-medium text-stone-700 transition-all cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => onDeleteEvent(ev.id)}
-                      className="px-2.5 py-1 rounded-md bg-white hover:bg-red-50 active:scale-[0.98] border border-stone-300 hover:border-red-300 text-xs font-medium text-red-700 transition-all cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-white/90 hover:bg-red-50 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] border border-stone-300 hover:border-red-300 text-xs font-medium text-red-700 transition-all cursor-pointer"
                     >
                       Delete
                     </button>

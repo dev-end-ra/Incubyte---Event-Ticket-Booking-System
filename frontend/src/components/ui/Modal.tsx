@@ -30,7 +30,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/40 p-4 animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/35 backdrop-blur-sm p-4 animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-heading"
@@ -39,7 +39,7 @@ export function Modal({
       }}
     >
       <div
-        className={`w-full ${maxWidthClass} rounded-xl bg-white border border-stone-200 p-6 shadow-xl animate-modal-in`}
+        className={`w-full ${maxWidthClass} rounded-2xl bg-white/92 backdrop-blur-xl border border-white/90 p-6 shadow-2xl animate-modal-in`}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -59,7 +59,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="p-1 rounded-md text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-stone-400 hover:text-stone-800 hover:bg-stone-100/80 active:scale-95 transition-all cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

@@ -284,6 +284,18 @@ describe('Events API (/api/events)', () => {
         .expect(200);
       expect(byDateRange.body.events).toHaveLength(1);
       expect(byDateRange.body.events[0].eventCode).toBe('SRCH-2');
+
+      const invalidPriceRange = await request(app)
+        .get('/api/events/search?minPrice=300&maxPrice=100')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(invalidPriceRange.status).toBe(400);
+
+      const invalidDateRange = await request(app)
+        .get(
+          `/api/events/search?startDate=${encodeURIComponent(futureIso(20))}&endDate=${encodeURIComponent(futureIso(5))}`
+        )
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(invalidDateRange.status).toBe(400);
     });
   });
 

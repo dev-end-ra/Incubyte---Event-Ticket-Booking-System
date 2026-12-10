@@ -151,44 +151,43 @@ export class SqliteEventRepository implements IEventRepository {
     const clauses: string[] = [];
     const params: unknown[] = [];
 
+    const addClause = (clause: string, ...values: unknown[]): void => {
+      clauses.push(clause);
+      params.push(...values);
+    };
+
     if (criteria.upcomingOnly) {
-      clauses.push('date_time > ?');
-      params.push(criteria.nowIso);
+      addClause('date_time > ?', criteria.nowIso);
     }
     if (criteria.q) {
-      clauses.push(
-        '(lower(name) LIKE ? OR lower(venue) LIKE ? OR lower(event_code) LIKE ?)'
-      );
       const pattern = `%${criteria.q.toLowerCase()}%`;
-      params.push(pattern, pattern, pattern);
+      addClause(
+        '(lower(name) LIKE ? OR lower(venue) LIKE ? OR lower(event_code) LIKE ?)',
+        pattern,
+        pattern,
+        pattern
+      );
     }
     if (criteria.name) {
-      clauses.push('lower(name) LIKE ?');
-      params.push(`%${criteria.name.toLowerCase()}%`);
+      addClause('lower(name) LIKE ?', `%${criteria.name.toLowerCase()}%`);
     }
     if (criteria.venue) {
-      clauses.push('lower(venue) LIKE ?');
-      params.push(`%${criteria.venue.toLowerCase()}%`);
+      addClause('lower(venue) LIKE ?', `%${criteria.venue.toLowerCase()}%`);
     }
     if (criteria.category) {
-      clauses.push('lower(category) = lower(?)');
-      params.push(criteria.category);
+      addClause('lower(category) = lower(?)', criteria.category);
     }
     if (criteria.startDate) {
-      clauses.push('date_time >= ?');
-      params.push(criteria.startDate);
+      addClause('date_time >= ?', criteria.startDate);
     }
     if (criteria.endDate) {
-      clauses.push('date_time <= ?');
-      params.push(criteria.endDate);
+      addClause('date_time <= ?', criteria.endDate);
     }
     if (criteria.minPrice !== undefined) {
-      clauses.push('ticket_price >= ?');
-      params.push(criteria.minPrice);
+      addClause('ticket_price >= ?', criteria.minPrice);
     }
     if (criteria.maxPrice !== undefined) {
-      clauses.push('ticket_price <= ?');
-      params.push(criteria.maxPrice);
+      addClause('ticket_price <= ?', criteria.maxPrice);
     }
 
     const whereClause = clauses.length > 0 ? `WHERE ${clauses.join(' AND ')}` : '';

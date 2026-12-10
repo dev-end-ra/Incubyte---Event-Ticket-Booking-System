@@ -1,5 +1,9 @@
 # StagePass — Event Ticket Booking System
 
+<p align="center">
+  <img src="docs/stagepass-logo.jpg" alt="StagePass Logo" width="120" />
+</p>
+
 StagePass is a full-stack Event Ticket Booking System built using Test-Driven Development (TDD) with a Red-Green-Refactor workflow. Users can register, authenticate via JWT, browse and filter upcoming events, reserve tickets with atomic seat tracking, and cancel eligible bookings, while administrators manage event inventory and seat capacity.
 
 ---

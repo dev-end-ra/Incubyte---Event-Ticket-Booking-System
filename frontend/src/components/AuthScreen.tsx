@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Ticket } from 'lucide-react';
 import type { AuthResponse } from '../types/api';
 import { api } from '../api/client';
 import { inputClass, primaryBtnClass } from './ui/styles';
@@ -43,10 +42,12 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps) {
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md animate-fade-up">
-        <div className="flex items-center justify-center gap-2.5 mb-8">
-          <div className="w-9 h-9 rounded-lg bg-stone-900 flex items-center justify-center">
-            <Ticket className="w-5 h-5 text-white" />
-          </div>
+        <div className="flex items-center justify-center gap-3 mb-8">
+          <img
+            src="/logo.jpg"
+            alt="StagePass logo"
+            className="w-10 h-10 rounded-lg border border-stone-200 object-cover"
+          />
           <span className="text-2xl font-bold tracking-tight text-stone-900">
             StagePass
           </span>

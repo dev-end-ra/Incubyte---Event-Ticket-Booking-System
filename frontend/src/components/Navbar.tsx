@@ -1,4 +1,4 @@
-import { LogOut, Ticket } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import type { User } from '../types/api';
 
 export type ActiveTab = 'events' | 'bookings' | 'admin';
@@ -23,9 +23,11 @@ export function Navbar({ user, activeTab, onSelectTab, onLogout }: NavbarProps) 
     <header className="sticky top-0 z-30 border-b border-stone-200 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-stone-900 flex items-center justify-center">
-            <Ticket className="w-4 h-4 text-white" />
-          </div>
+          <img
+            src="/logo.jpg"
+            alt="StagePass logo"
+            className="w-9 h-9 rounded-lg border border-stone-200 object-cover"
+          />
           <span className="font-bold text-lg tracking-tight text-stone-900">
             StagePass
           </span>

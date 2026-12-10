@@ -316,5 +316,28 @@ describe('Bookings & Seats API (/api/events/:id/*, /api/bookings/*)', () => {
       expect(cancelRes.status).toBe(400);
       expect(cancelRes.body.error).toMatch(/already started|passed/i);
     });
+
+    it('returns 404 when booking or cancelling or adding seats for missing resources', async () => {
+      const app = createApp(ctx.db);
+      const { token: adminToken } = await createAdminAndGetToken(ctx.db);
+      const { token: userToken } = await registerUserAndGetToken(app);
+
+      await request(app)
+        .post('/api/events/non-existent-id/book')
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 1 })
+        .expect(404);
+
+      await request(app)
+        .post('/api/events/non-existent-id/add-seats')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ seats: 10 })
+        .expect(404);
+
+      await request(app)
+        .post('/api/bookings/non-existent-id/cancel')
+        .set('Authorization', `Bearer ${userToken}`)
+        .expect(404);
+    });
   });
 });

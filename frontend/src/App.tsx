@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { CalendarDays, CheckCircle2, AlertCircle } from 'lucide-react';
+import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { api } from './api/client';
 import { AdminConsoleView } from './components/AdminConsoleView';
 import { AuthScreen } from './components/AuthScreen';
@@ -58,15 +58,15 @@ export default function App() {
     }, 4000);
   }, []);
 
-  const handleAuthenticated = (auth: AuthResponse) => {
+  function handleAuthenticated(auth: AuthResponse) {
     localStorage.setItem(STORAGE_TOKEN_KEY, auth.token);
     localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(auth.user));
     setToken(auth.token);
     setUser(auth.user);
     setActiveTab('events');
-  };
+  }
 
-  const handleLogout = () => {
+  function handleLogout() {
     localStorage.removeItem(STORAGE_TOKEN_KEY);
     localStorage.removeItem(STORAGE_USER_KEY);
     setToken(null);
@@ -74,7 +74,7 @@ export default function App() {
     setEvents([]);
     setBookings([]);
     setAdminEvents([]);
-  };
+  }
 
   const loadUpcomingEvents = useCallback(async () => {
     if (!token) return;
@@ -121,7 +121,7 @@ export default function App() {
     }
   }, [token, user?.role, loadUpcomingEvents, loadBookings, loadAdminEvents]);
 
-  const handleSearch = async () => {
+  async function handleSearch() {
     if (!token) return;
     setLoadingEvents(true);
     try {
@@ -132,70 +132,74 @@ export default function App() {
     } finally {
       setLoadingEvents(false);
     }
-  };
+  }
 
-  const handleResetFilters = async () => {
+  async function handleResetFilters() {
     setFilters(EMPTY_FILTERS);
     await loadUpcomingEvents();
-  };
+  }
 
-  const handleBookTickets = async (eventId: string, tickets: number) => {
+  async function refreshAll() {
+    await Promise.all([loadUpcomingEvents(), loadBookings(), loadAdminEvents()]);
+  }
+
+  async function handleBookTickets(eventId: string, tickets: number) {
     if (!token) return;
     await api.bookTickets(token, eventId, tickets);
     setSelectedEvent(null);
-    showToast('success', `Successfully booked ${tickets} ticket(s)!`);
-    await Promise.all([loadUpcomingEvents(), loadBookings(), loadAdminEvents()]);
-  };
+    showToast('success', `Booked ${tickets} ticket(s).`);
+    await refreshAll();
+  }
 
-  const handleCancelBooking = async (bookingId: string) => {
+  async function handleCancelBooking(bookingId: string) {
     if (!token) return;
     try {
       await api.cancelBooking(token, bookingId);
       showToast('success', 'Booking cancelled and seats returned.');
-      await Promise.all([loadUpcomingEvents(), loadBookings(), loadAdminEvents()]);
+      await refreshAll();
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Failed to cancel booking');
     }
-  };
+  }
 
-  const handleCreateEvent = async (payload: EventFormPayload) => {
+  async function handleCreateEvent(payload: EventFormPayload) {
     if (!token) return;
     await api.createEvent(token, payload);
-    showToast('success', 'Event created successfully.');
+    showToast('success', 'Event created.');
     await Promise.all([loadUpcomingEvents(), loadAdminEvents()]);
-  };
+  }
 
-  const handleUpdateEvent = async (id: string, payload: Partial<EventFormPayload>) => {
+  async function handleUpdateEvent(id: string, payload: Partial<EventFormPayload>) {
     if (!token) return;
     await api.updateEvent(token, id, payload);
-    showToast('success', 'Event updated successfully.');
+    showToast('success', 'Event updated.');
     await Promise.all([loadUpcomingEvents(), loadAdminEvents()]);
-  };
+  }
 
-  const handleDeleteEvent = async (id: string) => {
+  async function handleDeleteEvent(id: string) {
     if (!token) return;
     try {
       await api.deleteEvent(token, id);
       showToast('success', 'Event deleted.');
-      await Promise.all([loadUpcomingEvents(), loadAdminEvents(), loadBookings()]);
+      await refreshAll();
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Failed to delete event');
     }
-  };
+  }
 
-  const handleAddSeats = async (id: string, seats: number) => {
+  async function handleAddSeats(id: string, seats: number) {
     if (!token) return;
     await api.addSeats(token, id, seats);
     showToast('success', `Added ${seats} seats.`);
     await Promise.all([loadUpcomingEvents(), loadAdminEvents()]);
-  };
+  }
 
   if (!token || !user) {
     return <AuthScreen onAuthenticated={handleAuthenticated} />;
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-stone-50 text-stone-900">
       <Navbar
         user={user}
         activeTab={activeTab}
@@ -207,16 +211,16 @@ export default function App() {
         <div className="fixed bottom-5 right-5 z-50">
           <div
             role="status"
-            className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg border shadow-md text-sm font-medium bg-white ${
               toast.type === 'success'
-                ? 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200'
-                : 'bg-rose-950/95 border-rose-500/40 text-rose-200'
+                ? 'border-emerald-300 text-emerald-800'
+                : 'border-red-300 text-red-700'
             }`}
           >
             {toast.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-emerald-600" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-rose-400" />
+              <AlertCircle className="w-4 h-4 text-red-600" />
             )}
             <span>{toast.message}</span>
           </div>
@@ -226,19 +230,18 @@ export default function App() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {activeTab === 'events' && (
           <>
-            <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
-                <h1 className="text-3xl font-extrabold tracking-tight text-white">
+                <h1 className="text-2xl font-bold tracking-tight text-stone-900">
                   Upcoming Events
                 </h1>
-                <p className="text-slate-400 text-sm mt-1">
-                  Browse live events and reserve seats before they sell out.
+                <p className="text-stone-500 text-sm mt-1">
+                  Browse upcoming events and reserve your seats.
                 </p>
               </div>
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-3 py-1.5 rounded-full">
-                <CalendarDays className="w-4 h-4" />
-                {events.length} {events.length === 1 ? 'event' : 'events'} shown
-              </div>
+              <span className="text-xs font-medium text-stone-500">
+                {events.length} {events.length === 1 ? 'event' : 'events'}
+              </span>
             </section>
 
             <SearchFilterBar
@@ -249,15 +252,15 @@ export default function App() {
             />
 
             {loadingEvents ? (
-              <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-12 text-center text-slate-400">
+              <div className="rounded-xl bg-white border border-stone-200 p-12 text-center text-sm text-stone-500">
                 Loading upcoming events...
               </div>
             ) : events.length === 0 ? (
-              <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-12 text-center">
-                <h3 className="text-lg font-semibold text-white">
-                  No matching upcoming events
+              <div className="rounded-xl bg-white border border-stone-200 p-12 text-center">
+                <h3 className="text-base font-semibold text-stone-900">
+                  No matching events found
                 </h3>
-                <p className="text-sm text-slate-400 mt-1">
+                <p className="text-sm text-stone-500 mt-1">
                   Try clearing or adjusting your search filters.
                 </p>
               </div>
@@ -278,11 +281,11 @@ export default function App() {
         {activeTab === 'bookings' && (
           <>
             <section>
-              <h1 className="text-3xl font-extrabold tracking-tight text-white">
+              <h1 className="text-2xl font-bold tracking-tight text-stone-900">
                 My Bookings
               </h1>
-              <p className="text-slate-400 text-sm mt-1">
-                Review your ticket reservations or cancel eligible upcoming bookings.
+              <p className="text-stone-500 text-sm mt-1">
+                View your ticket bookings or cancel upcoming reservations.
               </p>
             </section>
 
@@ -297,11 +300,11 @@ export default function App() {
         {activeTab === 'admin' && user.role === 'admin' && (
           <>
             <section>
-              <h1 className="text-3xl font-extrabold tracking-tight text-white">
+              <h1 className="text-2xl font-bold tracking-tight text-stone-900">
                 Admin Console
               </h1>
-              <p className="text-slate-400 text-sm mt-1">
-                Manage events, seat allocations, and schedules across StagePass.
+              <p className="text-stone-500 text-sm mt-1">
+                Create, update, or remove events and manage seat inventory.
               </p>
             </section>
 

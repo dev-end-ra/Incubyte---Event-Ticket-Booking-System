@@ -1,4 +1,3 @@
-import { RotateCcw, Search } from 'lucide-react';
 import type { EventSearchFilters } from '../types/api';
 
 interface SearchFilterBarProps {
@@ -16,25 +15,28 @@ export function SearchFilterBar({
   onSearch,
   onReset,
 }: SearchFilterBarProps) {
-  const update = (field: keyof EventSearchFilters, value: string) => {
+  function update(field: keyof EventSearchFilters, value: string) {
     onChange({ ...filters, [field]: value });
-  };
+  }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     onSearch();
-  };
+  }
+
+  const inputClass =
+    'w-full px-3 py-2 rounded-lg bg-white border border-stone-300 text-sm text-stone-900 placeholder-stone-400 focus:outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900';
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4"
+      className="bg-white border border-stone-200 rounded-xl p-4 sm:p-5 space-y-4"
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <div>
           <label
             htmlFor="filter-name"
-            className="block text-xs font-medium text-slate-400 mb-1"
+            className="block text-xs font-medium text-stone-600 mb-1"
           >
             Event Name
           </label>
@@ -44,14 +46,14 @@ export function SearchFilterBar({
             value={filters.name}
             onChange={(e) => update('name', e.target.value)}
             placeholder="Search by title..."
-            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            className={inputClass}
           />
         </div>
 
         <div>
           <label
             htmlFor="filter-venue"
-            className="block text-xs font-medium text-slate-400 mb-1"
+            className="block text-xs font-medium text-stone-600 mb-1"
           >
             Venue
           </label>
@@ -61,14 +63,14 @@ export function SearchFilterBar({
             value={filters.venue}
             onChange={(e) => update('venue', e.target.value)}
             placeholder="Arena, Theatre, Hall..."
-            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+            className={inputClass}
           />
         </div>
 
         <div>
           <label
             htmlFor="filter-category"
-            className="block text-xs font-medium text-slate-400 mb-1"
+            className="block text-xs font-medium text-stone-600 mb-1"
           >
             Category
           </label>
@@ -76,7 +78,7 @@ export function SearchFilterBar({
             id="filter-category"
             value={filters.category}
             onChange={(e) => update('category', e.target.value)}
-            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500"
+            className={inputClass}
           >
             <option value="">All Categories</option>
             {CATEGORIES.map((cat) => (
@@ -91,7 +93,7 @@ export function SearchFilterBar({
           <div>
             <label
               htmlFor="filter-min-price"
-              className="block text-xs font-medium text-slate-400 mb-1"
+              className="block text-xs font-medium text-stone-600 mb-1"
             >
               Min Price ($)
             </label>
@@ -103,13 +105,13 @@ export function SearchFilterBar({
               value={filters.minPrice}
               onChange={(e) => update('minPrice', e.target.value)}
               placeholder="0"
-              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
           <div>
             <label
               htmlFor="filter-max-price"
-              className="block text-xs font-medium text-slate-400 mb-1"
+              className="block text-xs font-medium text-stone-600 mb-1"
             >
               Max Price ($)
             </label>
@@ -121,7 +123,7 @@ export function SearchFilterBar({
               value={filters.maxPrice}
               onChange={(e) => update('maxPrice', e.target.value)}
               placeholder="500"
-              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
         </div>
@@ -132,7 +134,7 @@ export function SearchFilterBar({
           <div>
             <label
               htmlFor="filter-start-date"
-              className="block text-xs font-medium text-slate-400 mb-1"
+              className="block text-xs font-medium text-stone-600 mb-1"
             >
               From Date
             </label>
@@ -141,13 +143,13 @@ export function SearchFilterBar({
               type="date"
               value={filters.startDate}
               onChange={(e) => update('startDate', e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
           <div>
             <label
               htmlFor="filter-end-date"
-              className="block text-xs font-medium text-slate-400 mb-1"
+              className="block text-xs font-medium text-stone-600 mb-1"
             >
               To Date
             </label>
@@ -156,25 +158,23 @@ export function SearchFilterBar({
               type="date"
               value={filters.endDate}
               onChange={(e) => update('endDate', e.target.value)}
-              className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className={inputClass}
             />
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-sm font-medium text-slate-300 transition cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-white hover:bg-stone-50 border border-stone-300 text-sm font-medium text-stone-700 transition cursor-pointer"
           >
-            <RotateCcw className="w-4 h-4" />
             Reset
           </button>
           <button
             type="submit"
-            className="inline-flex items-center gap-1.5 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-sm font-medium text-white transition cursor-pointer"
           >
-            <Search className="w-4 h-4" />
             Filter Events
           </button>
         </div>

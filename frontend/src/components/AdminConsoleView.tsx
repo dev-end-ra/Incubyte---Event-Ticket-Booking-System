@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pencil, Plus, PlusCircle, Trash2, X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import type { EventFormPayload, EventItem } from '../types/api';
 import {
   formatCurrency,
@@ -49,14 +49,14 @@ export function AdminConsoleView({
   const [seatsToAdd, setSeatsToAdd] = useState('50');
   const [seatError, setSeatError] = useState<string | null>(null);
 
-  const openCreateModal = () => {
+  function openCreateModal() {
     setEditingEvent(null);
     setFormState(EMPTY_FORM);
     setFormError(null);
     setShowFormModal(true);
-  };
+  }
 
-  const openEditModal = (ev: EventItem) => {
+  function openEditModal(ev: EventItem) {
     setEditingEvent(ev);
     setFormState({
       eventCode: ev.eventCode,
@@ -69,9 +69,9 @@ export function AdminConsoleView({
     });
     setFormError(null);
     setShowFormModal(true);
-  };
+  }
 
-  const handleSaveEvent = async (e: React.FormEvent) => {
+  async function handleSaveEvent(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
     setSaving(true);
@@ -97,9 +97,9 @@ export function AdminConsoleView({
     } finally {
       setSaving(false);
     }
-  };
+  }
 
-  const handleSeatSubmit = async (e: React.FormEvent) => {
+  async function handleSeatSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!seatTarget) return;
     setSeatError(null);
@@ -109,67 +109,70 @@ export function AdminConsoleView({
     } catch (err) {
       setSeatError(err instanceof Error ? err.message : 'Failed to add seats');
     }
-  };
+  }
+
+  const inputClass =
+    'w-full px-3 py-2 rounded-lg bg-white border border-stone-300 text-sm text-stone-900 focus:outline-none focus:border-stone-900 focus:ring-1 focus:ring-stone-900';
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-slate-900/80 border border-slate-800 p-5">
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-white border border-stone-200 p-5">
         <div>
-          <h2 className="text-xl font-bold text-white">Event Inventory & Capacity</h2>
-          <p className="text-sm text-slate-400">
-            Create new events, update schedules or pricing, allocate extra seats, or remove cancelled listings.
+          <h2 className="text-base font-semibold text-stone-900">Manage Events</h2>
+          <p className="text-sm text-stone-500">
+            Add new events, edit details, allocate seats, or remove events.
           </p>
         </div>
 
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white shadow-lg shadow-indigo-500/20 transition cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-sm font-medium text-white transition cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           Add New Event
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/80">
+      <div className="overflow-x-auto rounded-xl border border-stone-200 bg-white">
         <table className="w-full text-left text-sm">
-          <thead className="bg-slate-950/80 text-xs uppercase tracking-wider text-slate-400 border-b border-slate-800">
+          <thead className="bg-stone-50 text-xs font-medium uppercase tracking-wider text-stone-500 border-b border-stone-200">
             <tr>
-              <th className="px-4 py-3.5">Code</th>
-              <th className="px-4 py-3.5">Event</th>
-              <th className="px-4 py-3.5">Category</th>
-              <th className="px-4 py-3.5">Date & Time</th>
-              <th className="px-4 py-3.5">Price</th>
-              <th className="px-4 py-3.5">Seats</th>
-              <th className="px-4 py-3.5 text-right">Actions</th>
+              <th className="px-4 py-3">Code</th>
+              <th className="px-4 py-3">Event</th>
+              <th className="px-4 py-3">Category</th>
+              <th className="px-4 py-3">Date & Time</th>
+              <th className="px-4 py-3">Price</th>
+              <th className="px-4 py-3">Seats</th>
+              <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800/80">
+          <tbody className="divide-y divide-stone-200">
             {events.map((ev) => (
-              <tr key={ev.id} className="hover:bg-slate-800/30 transition">
-                <td className="px-4 py-3.5 font-mono text-xs text-indigo-300">
+              <tr key={ev.id} className="hover:bg-stone-50/70 transition">
+                <td className="px-4 py-3.5 font-mono text-xs text-stone-600">
                   {ev.eventCode}
                 </td>
                 <td className="px-4 py-3.5">
-                  <div className="font-semibold text-white">{ev.name}</div>
-                  <div className="text-xs text-slate-400">{ev.venue}</div>
+                  <div className="font-medium text-stone-900">{ev.name}</div>
+                  <div className="text-xs text-stone-500">{ev.venue}</div>
                 </td>
                 <td className="px-4 py-3.5">
                   <span
-                    className={`px-2 py-0.5 rounded-full text-xs font-semibold border capitalize ${getCategoryBadgeClass(
+                    className={`px-2 py-0.5 rounded-md text-xs font-medium border capitalize ${getCategoryBadgeClass(
                       ev.category
                     )}`}
                   >
                     {ev.category}
                   </span>
                 </td>
-                <td className="px-4 py-3.5 text-slate-300 whitespace-nowrap">
+                <td className="px-4 py-3.5 text-stone-600 whitespace-nowrap">
                   {formatDateTime(ev.dateTime)}
                 </td>
-                <td className="px-4 py-3.5 font-semibold text-white">
+                <td className="px-4 py-3.5 font-medium text-stone-900 tabular-nums">
                   {formatCurrency(ev.ticketPrice)}
                 </td>
-                <td className="px-4 py-3.5 font-semibold text-slate-200">
+                <td className="px-4 py-3.5 font-medium text-stone-900 tabular-nums">
                   {ev.seatsAvailable}
                 </td>
                 <td className="px-4 py-3.5">
@@ -181,28 +184,22 @@ export function AdminConsoleView({
                         setSeatsToAdd('50');
                         setSeatError(null);
                       }}
-                      title="Add Seats"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-semibold text-emerald-300 cursor-pointer"
+                      className="px-2.5 py-1 rounded-md bg-white hover:bg-stone-50 border border-stone-300 text-xs font-medium text-stone-700 cursor-pointer"
                     >
-                      <PlusCircle className="w-3.5 h-3.5" />
-                      Seats
+                      + Seats
                     </button>
                     <button
                       type="button"
                       onClick={() => openEditModal(ev)}
-                      title="Edit Event"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer"
+                      className="px-2.5 py-1 rounded-md bg-white hover:bg-stone-50 border border-stone-300 text-xs font-medium text-stone-700 cursor-pointer"
                     >
-                      <Pencil className="w-3.5 h-3.5" />
                       Edit
                     </button>
                     <button
                       type="button"
                       onClick={() => onDeleteEvent(ev.id)}
-                      title="Delete Event"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-xs font-semibold text-rose-300 cursor-pointer"
+                      className="px-2.5 py-1 rounded-md bg-white hover:bg-red-50 border border-stone-300 hover:border-red-300 text-xs font-medium text-red-700 cursor-pointer"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
                       Delete
                     </button>
                   </div>
@@ -215,19 +212,19 @@ export function AdminConsoleView({
 
       {showFormModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/40 p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl">
+          <div className="w-full max-w-lg rounded-xl bg-white border border-stone-200 p-6 shadow-xl">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-white">
+              <h3 className="text-lg font-semibold text-stone-900">
                 {editingEvent ? 'Update Event' : 'Create New Event'}
               </h3>
               <button
                 type="button"
                 onClick={() => setShowFormModal(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white cursor-pointer"
+                className="p-1 rounded-md text-stone-400 hover:text-stone-700 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -236,7 +233,7 @@ export function AdminConsoleView({
             {formError && (
               <div
                 role="alert"
-                className="mb-4 rounded-xl bg-rose-500/10 border border-rose-500/30 px-3 py-2 text-sm text-rose-300"
+                className="mb-4 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700"
               >
                 {formError}
               </div>
@@ -245,7 +242,7 @@ export function AdminConsoleView({
             <form onSubmit={handleSaveEvent} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-stone-600 mb-1">
                     Event Code
                   </label>
                   <input
@@ -256,11 +253,11 @@ export function AdminConsoleView({
                       setFormState({ ...formState, eventCode: e.target.value })
                     }
                     placeholder="CONC-2026-01"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"
+                    className={inputClass}
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">
+                  <label className="block text-xs font-medium text-stone-600 mb-1">
                     Category
                   </label>
                   <select
@@ -268,7 +265,7 @@ export function AdminConsoleView({
                     onChange={(e) =>
                       setFormState({ ...formState, category: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"
+                    className={inputClass}
                   >
                     <option value="concert">Concert</option>
                     <option value="conference">Conference</option>
@@ -279,7 +276,7 @@ export function AdminConsoleView({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-stone-600 mb-1">
                   Event Name
                 </label>
                 <input
@@ -288,12 +285,12 @@ export function AdminConsoleView({
                   value={formState.name}
                   onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                   placeholder="Summer Jazz Festival"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"
+                  className={inputClass}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-stone-600 mb-1">
                   Venue
                 </label>
                 <input
@@ -302,13 +299,13 @@ export function AdminConsoleView({
                   value={formState.venue}
                   onChange={(e) => setFormState({ ...formState, venue: e.target.value })}
                   placeholder="Grand Opera Arena"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"
+                  className={inputClass}
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="sm:col-span-1">
-                  <label className="block text-xs font-medium text-slate-400 mb-1">
+                <div>
+                  <label className="block text-xs font-medium text-stone-600 mb-1">
                     Ticket Price ($)
                   </label>
                   <input
@@ -320,11 +317,11 @@ export function AdminConsoleView({
                     onChange={(e) =>
                       setFormState({ ...formState, ticketPrice: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"
+                    className={inputClass}
                   />
                 </div>
-                <div className="sm:col-span-1">
-                  <label className="block text-xs font-medium text-slate-400 mb-1">
+                <div>
+                  <label className="block text-xs font-medium text-stone-600 mb-1">
                     Seats Available
                   </label>
                   <input
@@ -336,11 +333,11 @@ export function AdminConsoleView({
                     onChange={(e) =>
                       setFormState({ ...formState, seatsAvailable: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"
+                    className={inputClass}
                   />
                 </div>
-                <div className="sm:col-span-1">
-                  <label className="block text-xs font-medium text-slate-400 mb-1">
+                <div>
+                  <label className="block text-xs font-medium text-stone-600 mb-1">
                     Date & Time
                   </label>
                   <input
@@ -350,23 +347,23 @@ export function AdminConsoleView({
                     onChange={(e) =>
                       setFormState({ ...formState, dateTime: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"
+                    className={inputClass}
                   />
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2.5 pt-2">
+              <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowFormModal(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-sm font-semibold text-slate-200 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-white hover:bg-stone-50 border border-stone-300 text-sm font-medium text-stone-700 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold text-white cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-sm font-medium text-white cursor-pointer"
                 >
                   {saving
                     ? 'Saving...'
@@ -382,26 +379,26 @@ export function AdminConsoleView({
 
       {seatTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/40 p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-800 p-6 shadow-2xl">
-            <h3 className="text-lg font-bold text-white">Add Seats</h3>
-            <p className="text-xs text-slate-400 mt-1">
-              {seatTarget.name} (Currently {seatTarget.seatsAvailable} seats)
+          <div className="w-full max-w-sm rounded-xl bg-white border border-stone-200 p-6 shadow-xl">
+            <h3 className="text-base font-semibold text-stone-900">Add Seats</h3>
+            <p className="text-xs text-stone-500 mt-1">
+              {seatTarget.name} ({seatTarget.seatsAvailable} seats available)
             </p>
 
             {seatError && (
-              <div className="mt-3 rounded-xl bg-rose-500/10 border border-rose-500/30 px-3 py-2 text-sm text-rose-300">
+              <div className="mt-3 rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-sm text-red-700">
                 {seatError}
               </div>
             )}
 
             <form onSubmit={handleSeatSubmit} className="mt-4 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">
-                  Seats to Add
+                <label className="block text-xs font-medium text-stone-600 mb-1">
+                  Seats to add
                 </label>
                 <input
                   type="number"
@@ -410,7 +407,7 @@ export function AdminConsoleView({
                   required
                   value={seatsToAdd}
                   onChange={(e) => setSeatsToAdd(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white"
+                  className={inputClass}
                 />
               </div>
 
@@ -418,13 +415,13 @@ export function AdminConsoleView({
                 <button
                   type="button"
                   onClick={() => setSeatTarget(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 text-sm font-semibold text-slate-200 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-white hover:bg-stone-50 border border-stone-300 text-sm font-medium text-stone-700 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-sm font-medium text-white cursor-pointer"
                 >
                   Add Seats
                 </button>
